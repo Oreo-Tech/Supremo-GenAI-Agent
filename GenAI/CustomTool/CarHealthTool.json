@@ -1,0 +1,69 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+      "title": "Car Health Tool",
+      "version": "1.0.0",
+      "description": "Fetch Car Health history based on trigger"
+    },
+    "servers": [
+      {
+        "url": "<API Gateway base URL>"
+      }
+    ],
+    "paths": {
+      "/CarAPIs/CarHealth/{carID}": {
+        "get": {
+          "operationId": "getCarHealth",
+          "summary": "Get Car Health based of given id from external API",
+          "description": "Returns Car health information using natural language trigger",
+           "parameters": [
+                {
+                "name": "carID",
+                "in": "path",
+                "description": "ID of Car for which health needs to be fetched",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+                }
+          ],
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "trigger": {
+                      "type": "string",
+                      "description": "Natural language query like 'Get car health'"
+                    }
+                  },
+                  "required": ["trigger"]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Car Health response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "response": {
+                        "type": "string",
+                        "description": "A formatted detail of Car Health information"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  

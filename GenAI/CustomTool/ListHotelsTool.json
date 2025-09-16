@@ -1,0 +1,131 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Google Hotels API (SerpAPI)",
+    "version": "1.4.0",
+    "description": "Search hotels by city, dates and optional star rating"
+  },
+  "servers": [
+    {
+      "url": "<API Gateway base URL>"
+    }
+  ],
+  "paths": {
+    "/CarAPIs/ListHotels": {
+      "get": {
+        "summary": "Hotel search",
+        "operationId": "getHotels",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "City or locality name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "check_in_date",
+            "in": "query",
+            "required": true,
+            "description": "YYYY‑MM‑DD",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "check_out_date",
+            "in": "query",
+            "required": true,
+            "description": "YYYY‑MM‑DD",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "hotel_class",
+            "in": "query",
+            "required": false,
+            "description": "Optional star rating filter (1–5)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              "default":"5"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hotel list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "hotels": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "description": "Name of the hotel"
+                          },
+                          "overall_rating": {
+                            "type": "number",
+                            "format": "float",
+                            "description": "Hotel rating out of 5"
+                          },
+                          "rate_per_night": {
+                            "type": "string",
+                            "description": "Nightly rate formatted string (e.g. \"$299\")"
+                          },
+                          "thumbnail": {
+                            "type": "string",
+                            "format": "uri",
+                            "description": "URL of the hotel's thumbnail image"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "overall_rating",
+                          "rate_per_night",
+                          "thumbnail"
+                        ]
+                      }
+                    }
+                  },
+                  "required": ["hotels"]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

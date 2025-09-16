@@ -1,0 +1,15 @@
+{
+    "name": "serpapi-hotel-wrapper",
+    "version": "1.0.0",
+    "description": "Node.js API wrapper for Google Hotels via SerpApi",
+    "main": "hotel-api.js",
+    "scripts": {
+      "start": "node hotel-api.js"
+    },
+    "dependencies": {
+      "express": "^4.18.2",
+      "node-fetch": "^2.6.7"
+    },
+    "author": "",
+    "license": "ISC"
+  }

@@ -1,0 +1,107 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Create Car Order API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "<API Gateway base URL>"
+    }
+  ],
+  "paths": {
+    "/CarAPIs/CreateOrder": {
+      "post": {
+        "summary": "Create a car rental order",
+        "operationId": "createCarOrder",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userid",
+                  "carid",
+                  "brand",
+                  "name",
+                  "fromDate",
+                  "endDate",
+                  "duration",
+                  "ordered"
+                ],
+                "properties": {
+                  "userid": {
+                    "type": "string",
+                    "example": "JohnC",
+                    "description": "Default user"
+                  },
+                  "carid": {
+                    "type": "string",
+                    "example": "t009",
+                    "description": "Car ID"
+                  },
+                  "brand": {
+                    "type": "string",
+                    "example": "Toyota",
+                    "description": "Car brand"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Alphard",
+                    "description": "Car model"
+                  },
+                  "fromDate": {
+                    "type": "string",
+                    "example": "2025-07-15",
+                    "description": "Rental start date in YYYY-MM-DD format"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "example": "2025-07-17",
+                    "description": "Rental end date in YYYY-MM-DD format"
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "example": 2,
+                    "description": "Total duration of rental"
+                  },
+                  "ordered": {
+                    "type": "string",
+                    "example": "TRUE",
+                    "description": "Always pass 'TRUE'"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Booking successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 0
+                    },
+                    "msg": {
+                      "type": "string",
+                      "example": "OK"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      }
+    }
+  }
+}

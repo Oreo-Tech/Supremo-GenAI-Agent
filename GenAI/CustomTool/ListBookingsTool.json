@@ -1,0 +1,58 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+      "title": "Booking History Tool",
+      "version": "1.0.0",
+      "description": "Fetch booking history based on trigger"
+    },
+    "servers": [
+      {
+        "url": "<API Gateway base URL>"
+      }
+    ],
+    "paths": {
+      "/CarAPIs/OrderHistory": {
+        "get": {
+          "operationId": "getBookingsList",
+          "summary": "Get All Bookings from external API",
+          "description": "Returns list of user bookings and order using natural language trigger",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "trigger": {
+                      "type": "string",
+                      "description": "Natural language query like 'show booking history'"
+                    }
+                  },
+                  "required": ["trigger"]
+                }
+              }
+            }
+          },
+          "responses": {
+            "200": {
+              "description": "Booking list response",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "response": {
+                        "type": "string",
+                        "description": "A formatted list of booking and order history"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
