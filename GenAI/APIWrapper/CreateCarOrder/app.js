@@ -20,7 +20,7 @@ app.post('/CreateOrder', async (req, res) => {
 console.log(transformedBody)
   try {
     // Forward to backend
-    const response = await axios.post('http://158.101.110.176/order-service/create-order', transformedBody);
+    const response = await axios.post('http://<CreateOrder API IP>/order-service/create-order', transformedBody);
     res.json(response.data);
   } catch (error) {
     res.status(500).json({ error: 'Backend error', details: error.message });

@@ -1,49 +1,75 @@
 {
-    "openapi": "3.0.0",
-    "info": {
-      "title": "Car Service Tool",
-      "version": "1.0.0",
-      "description": "Fetch available cars based on trigger"
-    },
-    "servers": [
-      {
-        "url": "https://4103-49-207-194-189.ngrok-free.app"
-      }
-    ],
-    "paths": {
-      "/car-service-redis/cars": {
-        "post": {
-          "operationId": "getAvailableCars",
-          "summary": "Get available cars from external API",
-          "description": "Returns car list based on natural language trigger",
-          "requestBody": {
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Weather API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.openweathermap.org/data/2.5"
+    }
+  ],
+  "paths": {
+    "/weather": {
+      "get": {
+        "summary": "Get current weather by city",
+        "operationId": "getWeatherByCity",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
             "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "City name (e.g., Sydeny)"
+          },
+          {
+            "name": "appid",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "<Weather API Key>"
+            },
+            "description": "API key"
+          },
+          {
+            "name": "units",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["metric", "imperial"]
+            },
+            "description": "Units: metric for Celsius, imperial for Fahrenheit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "trigger": {
-                      "type": "string",
-                      "description": "Natural language query like 'list EVs in Sydney'"
-                    }
-                  },
-                  "required": ["trigger"]
-                }
-              }
-            }
-          },
-          "responses": {
-            "200": {
-              "description": "Car list response",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "type": "object",
-                    "properties": {
-                      "response": {
-                        "type": "string",
-                        "description": "A formatted list of available cars"
+                    "main": {
+                      "type": "object",
+                      "properties": {
+                        "temp": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "weather": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "description": {
+                            "type": "string"
+                          }
+                        }
                       }
                     }
                   }
@@ -55,4 +81,4 @@
       }
     }
   }
-  
+}
